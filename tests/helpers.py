@@ -66,6 +66,8 @@ class FakeExecutor:
         self.calls.append((path, payload))
         inp, acc = payload["input"], payload["accountId"]
         short = path.removeprefix("tools.instagram.")
+        if short == "profile.get":
+            return ok({"username": "quantivizedsystems"})
         if short == "publishing.getLimit":
             return ok({"data": [{"quota_usage": self.quota_used, "config": {"quota_total": 100, "quota_duration": 86400}}]})
         if short == "media.list":

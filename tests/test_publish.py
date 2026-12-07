@@ -103,7 +103,7 @@ class Publishing(unittest.TestCase):
         self.assertNotIn("caption", creates[0])
         self.assertEqual(ex.paths().count("publishing.publish"), 1)
         # quota + duplicate check happen before anything is created
-        self.assertEqual(ex.paths()[:2], ["publishing.getLimit", "media.list"])
+        self.assertEqual(ex.paths()[:3], ["profile.get", "publishing.getLimit", "media.list"])
         got = s.get_post(p["id"])
         self.assertEqual(got["status"], "published")
         self.assertEqual(got["external_url"], "https://www.instagram.com/p/LIVE1/")
@@ -151,7 +151,7 @@ class Publishing(unittest.TestCase):
         [r] = s.publish_due(now=PAST)
         self.assertEqual(r["result"], "blocked")
         self.assertIn("CONTENT_PIPELINE_TRIAL_REELS", r["reason"])
-        self.assertEqual(ex.calls, [])
+        self.assertEqual(ex.paths(), ["profile.get"])
         self.assertEqual(s.get_post(p["id"])["status"], "approved")
 
 
@@ -282,7 +282,7 @@ class Safety(unittest.TestCase):
         [r] = s.publish_due(now=PAST, dry_run=True)
         self.assertEqual(r["result"], "would_publish")
         self.assertEqual(r["kind"], "carousel")
-        self.assertEqual(set(ex.paths()), {"publishing.getLimit", "media.list"})
+        self.assertEqual(set(ex.paths()), {"profile.get", "publishing.getLimit", "media.list"})
         self.assertEqual(s.get_post(p["id"])["status"], "approved")
 
     def test_local_files_without_media_host_are_blocked(self):

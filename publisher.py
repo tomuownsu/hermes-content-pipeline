@@ -36,7 +36,7 @@ from pathlib import Path
 
 ACCOUNTS = {
     "personal": "acc_de3e5ea0-f4f7-4baf-a61a-a00881e2b120",  # yurikorolevonline
-    "business": "acc_81735cf6-8457-4a39-822a-34a5245589fa",  # muntin.studio
+    "business": "acc_92310471-18a8-4a96-9bbd-5aeb13186e9a",  # Quantivized Systems, verified at use
 }
 VIDEO_EXT = {".mp4", ".mov", ".m4v"}
 IMAGE_EXT = {".jpg", ".jpeg", ".png"}
@@ -390,7 +390,15 @@ class InstagramPublisher:
             raise Blocked("no Instagram account set on this post (personal or business); refusing to guess")
         if acc not in self.accounts:
             raise Blocked(f"unknown Instagram account {acc!r}")
-        return self.accounts[acc]
+        aid = self.accounts[acc]
+        if acc == "business":
+            try:
+                profile = self.ex.call("tools.instagram.profile.get", aid, {"fields": "username"})
+            except Exception as exc:
+                raise Blocked("Executor cannot verify Instagram Business identity; reconnect @quantivizedsystems") from exc
+            if not isinstance(profile, dict) or str(profile.get("username", "")).casefold() != "quantivizedsystems":
+                raise Blocked("Business profile did not return @quantivizedsystems; refusing to proceed")
+        return aid
 
     def plan(self, post) -> dict:
         media = post.get("media") or []

@@ -22,7 +22,7 @@ const PLATFORM = {
   linkedin: { label: 'LinkedIn', short: 'in', color: 'hsl(210 75% 58%)', limit: 3000 },
   tiktok: { label: 'TikTok', short: 'TT', color: 'hsl(177 65% 42%)', limit: 2200 }
 }
-const ACCOUNTS = { personal: 'Personal · yurikorolevonline', business: 'Business · muntin.studio' }
+const ACCOUNTS = { personal: 'Personal · yurikorolevonline', business: 'Business · @quantivizedsystems' }
 const TRIALS = { '': 'Normal reel (followers + non-followers)', manual: 'Trial, graduate by hand', auto: 'Trial, auto-graduate if it performs' }
 const VARIANTS = ['hookA', 'hookB', 'hookC', 'winner-feed', 'zoom-speed-trial', 'rerun-feed']
 const VARIANT_COLOR = { hookA: 'hsl(200 75% 55%)', hookB: 'hsl(30 85% 55%)', hookC: 'hsl(140 55% 45%)' }
@@ -109,7 +109,7 @@ function PostPreview({ ctx, platform, caption, media }) {
     jsxs('div', { style: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px' }, children: [
       jsx('div', { style: { width: 28, height: 28, borderRadius: '50%', background: plat.color, flex: 'none' } }),
       jsxs('div', { style: { fontSize: 12, lineHeight: 1.2 }, children: [
-        jsx('div', { style: { fontWeight: 600 }, children: 'Muntin Studio' }),
+        jsx('div', { style: { fontWeight: 600 }, children: 'Quantivized Systems' }),
         jsx('div', { style: { color: 'var(--ui-text-tertiary)' }, children: plat.label })
       ] })
     ] }),
