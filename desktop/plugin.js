@@ -19,7 +19,8 @@ const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 const PLATFORM = {
   instagram: { label: 'Instagram', short: 'IG', color: 'hsl(330 70% 60%)', limit: 2200 },
-  linkedin: { label: 'LinkedIn', short: 'in', color: 'hsl(210 75% 58%)', limit: 3000 }
+  linkedin: { label: 'LinkedIn', short: 'in', color: 'hsl(210 75% 58%)', limit: 3000 },
+  tiktok: { label: 'TikTok', short: 'TT', color: 'hsl(177 65% 42%)', limit: 2200 }
 }
 const ACCOUNTS = { personal: 'Personal · yurikorolevonline', business: 'Business · muntin.studio' }
 const TRIALS = { '': 'Normal reel (followers + non-followers)', manual: 'Trial, graduate by hand', auto: 'Trial, auto-graduate if it performs' }
@@ -128,7 +129,7 @@ function PostPreview({ ctx, platform, caption, media }) {
         style: { padding: 0, border: i === cur ? `2px solid ${plat.color}` : '2px solid transparent', borderRadius: 6, cursor: 'pointer',
           background: 'none', opacity: i === cur ? 1 : 0.6, flex: 'none' },
         children: jsx(Thumb, { ctx, src: m, size: 52 }) }, i)) }),
-    platform === 'instagram' && textEl
+    platform !== 'linkedin' && textEl
   ] })
 }
 
@@ -521,7 +522,7 @@ function Page({ ctx }) {
   const add = async date => {
     try {
       const at = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 9, 0)
-      const res = await ctx.rest('/posts', { method: 'POST', body: { platform: platform === 'instagram' ? 'instagram' : 'linkedin', caption: '', scheduled_at: at.toISOString() } })
+      const res = await ctx.rest('/posts', { method: 'POST', body: { platform: platform === 'all' ? 'linkedin' : platform, caption: '', scheduled_at: at.toISOString() } })
       refresh(); setSelected(res.post.id)
     } catch (e) { host.notifyError(e, 'Could not create post') }
   }
@@ -548,13 +549,13 @@ function Page({ ctx }) {
         jsx(Button, { type: 'button', variant: 'outline', size: 'sm', onClick: () => shift(1), children: '›' }, 'next'),
         jsx('div', { className: 'min-w-36 text-sm font-medium', children: anchor.toLocaleDateString([], { month: 'long', year: 'numeric' }) }, 'month'),
         jsx(SegmentedControl, { value: platform, onChange: setPlatform, sizing: 'content',
-          options: [{ id: 'all', label: 'All' }, { id: 'instagram', label: 'Instagram' }, { id: 'linkedin', label: 'LinkedIn' }] }, 'plat')
+          options: [{ id: 'all', label: 'All' }, { id: 'instagram', label: 'Instagram' }, { id: 'linkedin', label: 'LinkedIn' }, { id: 'tiktok', label: 'TikTok' }] }, 'plat')
       ] : []),
       jsx('div', { className: 'ml-auto flex items-center gap-2', children: [
-        pendingCount > 0 && jsx(Button, { key: 'p', type: 'button', variant: onlyPending ? 'default' : 'outline', size: 'sm', onClick: () => setOnlyPending(v => !v), children: `${pendingCount} awaiting approval` }),
-        jsx(Button, { key: 'n', type: 'button', size: 'sm', onClick: () => add(new Date(Date.now() + DAY)), children: '+ New post' })
+        pendingCount > 0 && jsx(Button, { key: 'p', type: 'button', variant: onlyPending ? 'default' : 'outline', size: 'sm', onClick: () => setOnlyPending(v => !v), children: `${pendingCount} awaiting approval` })
       ] })
     ] }),
+    jsx('div', { className: 'border-b border-(--ui-stroke-secondary) px-4 py-2', children: jsx(Button, { key: 'n', type: 'button', size: 'sm', onClick: () => add(new Date(Date.now() + DAY)), children: '+ New post' }) }),
     jsxs('div', { style: { display: 'flex', flex: 1, minHeight: 0 }, children: [
       jsxs('div', { style: { display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, minWidth: 0 }, children: [
         unscheduled.length > 0 && jsxs('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }, className: 'border-b border-(--ui-stroke-secondary) px-4 py-1.5', children: [

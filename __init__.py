@@ -60,7 +60,7 @@ def _wrap(fn, notify=True):
 
 _POST_ID = {"type": "string", "description": "Post id from content_list/content_create"}
 _WHEN = {"type": "string", "description": "ISO 8601 WITH timezone offset, e.g. 2026-12-03T09:00:00-05:00 (Yuri is in America/New_York)"}
-_PLAT = {"type": "string", "enum": ["instagram", "linkedin"]}
+_PLAT = {"type": "string", "enum": ["instagram", "linkedin", "tiktok"]}
 _ACCOUNT = {"type": "string", "enum": ["personal", "business"],
             "description": "Instagram account: personal = yurikorolevonline, business = muntin.studio. Required before submitting an Instagram post; never guessed."}
 _OPTIONS = {"type": "object", "description": "Instagram options: share_to_feed (bool, non-trial reels; default true)",

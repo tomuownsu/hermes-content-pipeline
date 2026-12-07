@@ -24,7 +24,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-PLATFORMS = ("instagram", "linkedin")
+PLATFORMS = ("instagram", "linkedin", "tiktok")
 STATUSES = ("draft", "pending_approval", "approved", "publishing", "rejected", "published", "failed", "cancelled")
 ACCOUNTS = ("personal", "business")  # Instagram accounts; mapped to Executor ids in publisher.py
 OPTION_KEYS = {"share_to_feed": (True, False)}
@@ -32,7 +32,7 @@ TRIALS = ("off", "manual", "auto")  # auto = Meta SS_PERFORMANCE (graduates to f
 VARIANTS = ("hookA", "hookB", "hookC", "winner-feed", "zoom-speed-trial", "rerun-feed")
 META_FIELDS = ("notes", "variant", "reel_id")  # never posted; editing them keeps approval
 MAX_CAROUSEL = 10
-LIMITS = {"instagram": 2200, "linkedin": 3000}
+LIMITS = {"instagram": 2200, "linkedin": 3000, "tiktok": 2200}
 CONTENT_FIELDS = ("platform", "caption", "media", "scheduled_at", "account", "options", "trial")
 
 _lock = threading.RLock()
