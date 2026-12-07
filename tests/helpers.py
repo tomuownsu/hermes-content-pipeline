@@ -60,6 +60,9 @@ class FakeExecutor:
     def dispatch(self, tool, args):
         assert tool == "mcp__executor__execute", tool
         code = args["code"]
+        if code.startswith('return await tools["instagram-unified-login"].'):
+            assert 'acc_11237d52-84ad-4b96-ba1b-c888514f0296' in code
+            code = code.replace('tools["instagram-unified-login"].', "tools.instagram.", 1)
         assert code.startswith("return await tools.") and code.endswith(");")
         path, rest = code[len("return await "):].split("(", 1)
         payload = json.loads(rest[:-2])

@@ -36,7 +36,7 @@ from pathlib import Path
 
 ACCOUNTS = {
     "personal": "acc_de3e5ea0-f4f7-4baf-a61a-a00881e2b120",  # yurikorolevonline
-    "business": "acc_92310471-18a8-4a96-9bbd-5aeb13186e9a",  # Quantivized Systems, verified at use
+    "business": "acc_11237d52-84ad-4b96-ba1b-c888514f0296",  # Quantivized Systems, verified at use
 }
 VIDEO_EXT = {".mp4", ".mov", ".m4v"}
 IMAGE_EXT = {".jpg", ".jpeg", ".png"}
@@ -97,6 +97,8 @@ class Executor:
     def call(self, path: str, account_id: str, payload: dict):
         if not _PATH_RE.match(path):
             raise ValueError(f"bad executor path {path!r}")
+        if account_id == ACCOUNTS["business"] and path.startswith("tools.instagram."):
+            path = path.replace("tools.instagram.", 'tools["instagram-unified-login"].', 1)
         args = json.dumps({"accountId": account_id, "input": payload}, ensure_ascii=False)
         raw = self._dispatch(self.TOOL, {"code": f"return await {path}({args});"})
         return parse_executor_result(raw, path)
